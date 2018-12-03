@@ -10,7 +10,7 @@ Setup ...
 Notes ...
 
 * TODO:  Passing file handle in the loading classes instead of a string - would be nice to side load this & pluck or select only certain chunks but not worth it if using a db in some implementations.
-* TODO:  Time is just a stub using local machine time against time zone listed for company
+* TOOD:  Slurping entire json files currently
 * LoadData is the decoupler
 * LoadFile ensures no ruby system error - this will morph to custom raiseerror class inherited check later
 * Loadxxx (list of json files) are children of loadfile & setup to check a key by calling to method which we can change as hook later to adapt to db requests when not using files.
