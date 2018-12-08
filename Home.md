@@ -15,6 +15,11 @@ Notes ...
 * LoadFile ensures no ruby system error - this will morph to custom raiseerror class inherited check later
 * Loadxxx (list of json files) are children of loadfile & setup to check a key by calling to method which we can change as hook later to adapt to db requests when not using files.
 
+Test strategy ...
+
+* Traditionally each class has it's own top level guards in place to ensure input is clean
+* System level guards provided by the LoadFile class, classes inheriting (anything 'Load...') already have that behavior tested
+
 Error handling strategy ...
 
 * Developer usable errors are automatically provided/saved by the ruby stack trace, but leave a hook for custom logs to deal with possible data integrity
