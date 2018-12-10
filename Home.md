@@ -13,6 +13,7 @@ Notes ...
 * TOOD:  Slurping entire json files currently
 * LoadData is the decoupler
 * LoadFile ensures no ruby system error - this will morph to custom raiseerror class inherited check later
+* LoadValues ensures json file / string properly obtained, errors if not, returns value if so
 * Loadxxx (list of json files) are children of loadfile & setup to check a key by calling to method which we can change as hook later to adapt to db requests when not using files.
 * Since we are constantizing class names based on files need to fail if not found
 
@@ -26,6 +27,8 @@ Error handling strategy ...
 * Developer usable errors are automatically provided/saved by the ruby stack trace, but leave a hook for custom logs to deal with possible data integrity
 * system (file in this case) level errors will rescue/capture, eventually inject a logfile and then re-raise the error
 * mid level methods will accept returns of nil/false/falsey and themselves exit return nil
-  * Loaders should check for data hash values all having something in them before passing up the chain
+  * LoadFiles - traps system file error
+  * LoadValues - traps json errors
+  * Loaders should check for data hash values of their respective purposes all having something in them before passing up the chain
   * Assembly #ProcessLoaders calls single test which translates errors 
 * top level method will abort with pretty human messages 
