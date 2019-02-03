@@ -9,8 +9,13 @@ Setup ...
 
 Notes ...
 
-* TODO:  Passing file handle in the loading classes instead of a string - would be nice to side load this & pluck or select only certain chunks but not worth it if using a db in some implementations.
-* TOOD:  Slurping entire json files currently
+* There is no guidance or consideration for if time is in the correct country aka timezone adjustments etc yet - stubbing a method call for that for now inside greeting object.
+* To implement a stale message check & prevent playback - had to set the default look back to several months
+
+Data loading strategy ...
+
+* Passing file handle in the loading classes instead of a string - would be nice to side load this & pluck or select only certain chunks but not worth it if using a db in some implementations.
+* Slurping entire json files currently
 * LoadData is the decoupler
 * LoadFile ensures no ruby system error - this will morph to custom raiseerror class inherited check later
 * LoadValues ensures json file / string properly obtained, errors if not, returns value if so
