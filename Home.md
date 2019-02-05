@@ -27,16 +27,16 @@ Test strategy ...
 
 * Traditionally each class has it's own top level guards in place to ensure input is clean
 * System level guards provided by the LoadFile class, LoadJSON classes inheriting (anything 'Load...') already have that behavior tested
-* Raises error on any input, logs to file in directory script is called from on two line format, first being human readable, second line being the location of file off the stacktrace
-* Logging can take optional location if desired
 
 Error handling strategy ...
 
 * Developer usable errors are automatically provided/saved by the ruby stack trace, but leave a hook for custom logs to deal with possible data integrity
-* system (file in this case) level errors will rescue/capture, eventually inject a logfile and then re-raise the error
-* mid level methods will accept returns of nil/false/falsey and themselves exit return nil
+* system (file in this case) level errors will rescue/capture, inject a logfile and then re-raise the error
+* mid level methods will accept returns of nil/false/falsey and themselves & return nil
   * LoadFiles - traps system file error
   * LoadJSON - traps json errors
   * Loaders should check for data hash values of their respective purposes all having something in them before passing up the chain
   * Assembly #ProcessLoaders calls single test which translates errors 
 * top level method will abort with pretty human messages 
+* Raised error will log to file in directory script is called from on two line format, first being human readable, second line being the location of file off the stacktrace
+* Logging can take optional location if desired
