@@ -4,8 +4,8 @@ Setup ...
 
 1. clone repo
 1. grab bundler
+1. (possibly grab a copy of ruby `'2.3.4'` if `bundler` indicates you need it & fails)
 1. call `bundle install` from project directory (greeting_module) where Gemfile is located
-1. possibly grab a copy of ruby `'2.3.4'` if `bundler` indicates you need it & fails
 
 Notes ...
 
@@ -26,7 +26,9 @@ Data loading strategy ...
 Test strategy ...
 
 * Traditionally each class has it's own top level guards in place to ensure input is clean
-* System level guards provided by the LoadFile class, classes inheriting (anything 'Load...') already have that behavior tested
+* System level guards provided by the LoadFile class, LoadJSON classes inheriting (anything 'Load...') already have that behavior tested
+* Raises error on any input, logs to file in directory script is called from on two line format, first being human readable, second line being the location of file off the stacktrace
+* Logging can take optional location if desired
 
 Error handling strategy ...
 
@@ -34,7 +36,7 @@ Error handling strategy ...
 * system (file in this case) level errors will rescue/capture, eventually inject a logfile and then re-raise the error
 * mid level methods will accept returns of nil/false/falsey and themselves exit return nil
   * LoadFiles - traps system file error
-  * LoadValues - traps json errors
+  * LoadJSON - traps json errors
   * Loaders should check for data hash values of their respective purposes all having something in them before passing up the chain
   * Assembly #ProcessLoaders calls single test which translates errors 
 * top level method will abort with pretty human messages 
