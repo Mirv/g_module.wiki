@@ -14,6 +14,7 @@ Notes ...
 
 Data loading strategy ...
 
+* Loading via assembler object as if anything fails you can abort that part of the operation before going any farther (this might make batching a very heavy lifting exercise versus each object calling to its own dataset) 
 * Passing file handle in the loading classes instead of a string - would be nice to side load this & pluck or select only certain chunks but not worth it if using a db in some implementations.
 * Slurping entire json files currently
 * LoadData is the decoupler
