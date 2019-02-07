@@ -16,11 +16,11 @@ Data loading strategy ...
 
 * Loading via assembler object as if anything fails you can abort that part of the operation before going any farther (this might make batching a very heavy lifting exercise versus each object calling to its own dataset) 
 * Passing file handle in the loading classes instead of a string - would be nice to side load this & pluck or select only certain chunks but not worth it if using a db in some implementations.
-* Slurping entire json files currently
+* Slurping entire json files currently - an issue if file becomes too large
 * LoadData is the decoupler
-* LoadFile ensures no ruby system error - this will morph to custom raiseerror class inherited check later
-* LoadValues ensures json file / string properly obtained, errors if not, returns value if so
-* Loadxxx (list of json files) are children of loadfile & setup to check a key by calling to method which we can change as hook later to adapt to db requests when not using files.
+* FileLoader module - ensures no ruby system error - this will morph to custom raiseerror class inherited check later
+* JSON module - ensures json file / string properly obtained, errors if not, returns value if so
+* Loadxxx (list of json files given as data) are children of LoadData - setup to check a key by calling to method which we can change as hook later to adapt to db requests when not using files.
 * Since we are constantizing class names based on files need to fail if not found
 
 Test strategy ...
