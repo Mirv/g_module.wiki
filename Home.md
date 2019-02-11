@@ -7,7 +7,7 @@ Setup ...
 1. (possibly grab a copy of ruby `'2.3.4'` if `bundler` indicates you need it & fails)
 1. call `bundle install` from project directory (greeting_module) where Gemfile is located
 
-Notes ...
+Notes ... decided to follow "you ain't going to need that" philosophy on play back of future or stale messages ... would normally get project owner's opinion on if necessary feature.
 
 * There is no guidance or consideration for if time is in the correct country aka timezone adjustments etc yet - stubbing a method call for that for now inside greeting object.
 * To implement a stale message check & prevent playback - had to set the default look back to several months
